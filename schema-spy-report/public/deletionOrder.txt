@@ -1,3 +1,4 @@
+flyway_schema_history
 document_template_variable
 document_template_group
 document_template_audit

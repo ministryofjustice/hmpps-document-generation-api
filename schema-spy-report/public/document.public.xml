@@ -3,12 +3,12 @@
       <sequence increment="1" name="audit_revision_id_seq" startValue="1"/>
    </sequences>
    <tables>
-      <table catalog="document" name="audit_revision" remarks="" schema="public" type="TABLE">
+      <table name="audit_revision" remarks="" schema="public" type="TABLE">
          <column autoUpdated="true" defaultValue="nextval('audit_revision_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5">
-            <child catalog="document" column="rev_id" foreignKey="document_generation_request_audit_rev_id_fkey" implied="false" onDeleteCascade="false" schema="public" table="document_generation_request_audit"/>
-            <child catalog="document" column="rev_id" foreignKey="document_template_audit_rev_id_fkey" implied="false" onDeleteCascade="false" schema="public" table="document_template_audit"/>
-            <child catalog="document" column="rev_id" foreignKey="document_template_group_audit_rev_id_fkey" implied="false" onDeleteCascade="false" schema="public" table="document_template_group_audit"/>
-            <child catalog="document" column="rev_id" foreignKey="document_template_variable_audit_rev_id_fkey" implied="false" onDeleteCascade="false" schema="public" table="document_template_variable_audit"/>
+            <child column="rev_id" foreignKey="document_generation_request_audit_rev_id_fkey" implied="false" onDeleteCascade="false" schema="public" table="document_generation_request_audit"/>
+            <child column="rev_id" foreignKey="document_template_audit_rev_id_fkey" implied="false" onDeleteCascade="false" schema="public" table="document_template_audit"/>
+            <child column="rev_id" foreignKey="document_template_group_audit_rev_id_fkey" implied="false" onDeleteCascade="false" schema="public" table="document_template_group_audit"/>
+            <child column="rev_id" foreignKey="document_template_variable_audit_rev_id_fkey" implied="false" onDeleteCascade="false" schema="public" table="document_template_variable_audit"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="6" id="1" name="timestamp" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="username" nullable="false" remarks="" size="64" type="varchar" typeCode="12"/>
@@ -18,10 +18,10 @@
             <column ascending="true" name="id"/>
          </index>
       </table>
-      <table catalog="document" name="document_generation_request" remarks="" schema="public" type="TABLE">
+      <table name="document_generation_request" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="template_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
-            <parent catalog="document" column="id" foreignKey="fk_document_generation_request_document_template" implied="false" onDeleteCascade="false" schema="public" table="document_template"/>
+            <parent column="id" foreignKey="fk_document_generation_request_document_template" implied="false" onDeleteCascade="false" schema="public" table="document_template"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="request" nullable="false" remarks="" size="2147483647" type="jsonb" typeCode="1111"/>
          <primaryKey column="id" sequenceNumberInPK="1"/>
@@ -29,9 +29,9 @@
             <column ascending="true" name="id"/>
          </index>
       </table>
-      <table catalog="document" name="document_generation_request_audit" remarks="" schema="public" type="TABLE">
+      <table name="document_generation_request_audit" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="rev_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
-            <parent catalog="document" column="id" foreignKey="document_generation_request_audit_rev_id_fkey" implied="false" onDeleteCascade="false" schema="public" table="audit_revision"/>
+            <parent column="id" foreignKey="document_generation_request_audit_rev_id_fkey" implied="false" onDeleteCascade="false" schema="public" table="audit_revision"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="rev_type" nullable="false" remarks="" size="5" type="int2" typeCode="5"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
@@ -44,14 +44,14 @@
             <column ascending="true" name="rev_id"/>
          </index>
       </table>
-      <table catalog="document" name="document_template" remarks="" schema="public" type="TABLE">
+      <table name="document_template" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="uuidv7()" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
-            <child catalog="document" column="template_id" foreignKey="fk_document_generation_request_document_template" implied="false" onDeleteCascade="false" schema="public" table="document_generation_request"/>
-            <child catalog="document" column="template_id" foreignKey="fk_document_template_group_document_template" implied="false" onDeleteCascade="false" schema="public" table="document_template_group"/>
-            <child catalog="document" column="template_id" foreignKey="fk_document_template_variable_document_template" implied="false" onDeleteCascade="false" schema="public" table="document_template_variable"/>
+            <child column="template_id" foreignKey="fk_document_generation_request_document_template" implied="false" onDeleteCascade="false" schema="public" table="document_generation_request"/>
+            <child column="template_id" foreignKey="fk_document_template_group_document_template" implied="false" onDeleteCascade="false" schema="public" table="document_template_group"/>
+            <child column="template_id" foreignKey="fk_document_template_variable_document_template" implied="false" onDeleteCascade="false" schema="public" table="document_template_variable"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="code" nullable="false" remarks="" size="2147483647" type="text" typeCode="12">
-            <parent catalog="document" column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="template_variable_domain"/>
+            <parent column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="template_variable_domain"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="name" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="description" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
@@ -69,14 +69,14 @@
             <column ascending="true" name="external_reference"/>
          </index>
       </table>
-      <table catalog="document" name="document_template_audit" remarks="" schema="public" type="TABLE">
+      <table name="document_template_audit" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="rev_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
-            <parent catalog="document" column="id" foreignKey="document_template_audit_rev_id_fkey" implied="false" onDeleteCascade="false" schema="public" table="audit_revision"/>
+            <parent column="id" foreignKey="document_template_audit_rev_id_fkey" implied="false" onDeleteCascade="false" schema="public" table="audit_revision"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="rev_type" nullable="false" remarks="" size="5" type="int2" typeCode="5"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="code" nullable="false" remarks="" size="2147483647" type="text" typeCode="12">
-            <parent catalog="document" column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="template_variable_domain"/>
+            <parent column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="template_variable_domain"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="name" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="description" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
@@ -94,13 +94,13 @@
             <column ascending="true" name="rev_id"/>
          </index>
       </table>
-      <table catalog="document" name="document_template_group" remarks="" schema="public" type="TABLE">
+      <table name="document_template_group" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="uuidv7()" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="template_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
-            <parent catalog="document" column="id" foreignKey="fk_document_template_group_document_template" implied="false" onDeleteCascade="false" schema="public" table="document_template"/>
+            <parent column="id" foreignKey="fk_document_template_group_document_template" implied="false" onDeleteCascade="false" schema="public" table="document_template"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="template_group_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
-            <parent catalog="document" column="id" foreignKey="fk_document_template_group_template_group" implied="false" onDeleteCascade="false" schema="public" table="template_group"/>
+            <parent column="id" foreignKey="fk_document_template_group_template_group" implied="false" onDeleteCascade="false" schema="public" table="template_group"/>
          </column>
          <primaryKey column="id" sequenceNumberInPK="1"/>
          <index name="pk_document_template_group" unique="true">
@@ -111,9 +111,9 @@
             <column ascending="true" name="template_group_id"/>
          </index>
       </table>
-      <table catalog="document" name="document_template_group_audit" remarks="" schema="public" type="TABLE">
+      <table name="document_template_group_audit" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="rev_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
-            <parent catalog="document" column="id" foreignKey="document_template_group_audit_rev_id_fkey" implied="false" onDeleteCascade="false" schema="public" table="audit_revision"/>
+            <parent column="id" foreignKey="document_template_group_audit_rev_id_fkey" implied="false" onDeleteCascade="false" schema="public" table="audit_revision"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="rev_type" nullable="false" remarks="" size="5" type="int2" typeCode="5"/>
          <column autoUpdated="false" defaultValue="uuidv7()" digits="0" id="2" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
@@ -131,13 +131,13 @@
             <column ascending="true" name="rev_id"/>
          </index>
       </table>
-      <table catalog="document" name="document_template_variable" remarks="" schema="public" type="TABLE">
+      <table name="document_template_variable" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="uuidv7()" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="template_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
-            <parent catalog="document" column="id" foreignKey="fk_document_template_variable_document_template" implied="false" onDeleteCascade="false" schema="public" table="document_template"/>
+            <parent column="id" foreignKey="fk_document_template_variable_document_template" implied="false" onDeleteCascade="false" schema="public" table="document_template"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="variable_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
-            <parent catalog="document" column="id" foreignKey="fk_document_template_variable_variable_id" implied="false" onDeleteCascade="false" schema="public" table="template_variable"/>
+            <parent column="id" foreignKey="fk_document_template_variable_variable_id" implied="false" onDeleteCascade="false" schema="public" table="template_variable"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="mandatory" nullable="false" remarks="" size="1" type="bool" typeCode="-7"/>
          <primaryKey column="id" sequenceNumberInPK="1"/>
@@ -149,9 +149,9 @@
             <column ascending="true" name="variable_id"/>
          </index>
       </table>
-      <table catalog="document" name="document_template_variable_audit" remarks="" schema="public" type="TABLE">
+      <table name="document_template_variable_audit" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="rev_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
-            <parent catalog="document" column="id" foreignKey="document_template_variable_audit_rev_id_fkey" implied="false" onDeleteCascade="false" schema="public" table="audit_revision"/>
+            <parent column="id" foreignKey="document_template_variable_audit_rev_id_fkey" implied="false" onDeleteCascade="false" schema="public" table="audit_revision"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="rev_type" nullable="false" remarks="" size="5" type="int2" typeCode="5"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
@@ -170,12 +170,31 @@
             <column ascending="true" name="rev_id"/>
          </index>
       </table>
-      <table catalog="document" name="template_group" remarks="" schema="public" type="TABLE">
+      <table name="flyway_schema_history" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="installed_rank" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="version" nullable="true" remarks="" size="50" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="description" nullable="false" remarks="" size="200" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="type" nullable="false" remarks="" size="20" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="script" nullable="false" remarks="" size="1000" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="checksum" nullable="true" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="installed_by" nullable="false" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="now()" digits="6" id="7" name="installed_on" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="execution_time" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="success" nullable="false" remarks="" size="1" type="bool" typeCode="-7"/>
+         <primaryKey column="installed_rank" sequenceNumberInPK="1"/>
+         <index name="flyway_schema_history_pk" unique="true">
+            <column ascending="true" name="installed_rank"/>
+         </index>
+         <index name="flyway_schema_history_s_idx" unique="false">
+            <column ascending="true" name="success"/>
+         </index>
+      </table>
+      <table name="template_group" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="uuidv7()" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
-            <child catalog="document" column="template_group_id" foreignKey="fk_document_template_group_template_group" implied="false" onDeleteCascade="false" schema="public" table="document_template_group"/>
+            <child column="template_group_id" foreignKey="fk_document_template_group_template_group" implied="false" onDeleteCascade="false" schema="public" table="document_template_group"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="code" nullable="false" remarks="" size="2147483647" type="text" typeCode="12">
-            <parent catalog="document" column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="template_variable_domain"/>
+            <parent column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="template_variable_domain"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="name" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="description" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
@@ -188,12 +207,12 @@
             <column ascending="true" name="code"/>
          </index>
       </table>
-      <table catalog="document" name="template_variable" numRows="33" remarks="" schema="public" type="TABLE">
+      <table name="template_variable" numRows="33" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="uuidv7()" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
-            <child catalog="document" column="variable_id" foreignKey="fk_document_template_variable_variable_id" implied="false" onDeleteCascade="false" schema="public" table="document_template_variable"/>
+            <child column="variable_id" foreignKey="fk_document_template_variable_variable_id" implied="false" onDeleteCascade="false" schema="public" table="document_template_variable"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="domain" nullable="false" remarks="" size="2147483647" type="text" typeCode="12">
-            <parent catalog="document" column="code" foreignKey="fk_template_variable_domain" implied="false" onDeleteCascade="false" schema="public" table="template_variable_domain"/>
+            <parent column="code" foreignKey="fk_template_variable_domain" implied="false" onDeleteCascade="false" schema="public" table="template_variable_domain"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="code" nullable="false" remarks="" size="20" type="varchar" typeCode="12"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="description" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
@@ -211,12 +230,12 @@
             <column ascending="true" name="sequence_number"/>
          </index>
       </table>
-      <table catalog="document" name="template_variable_domain" remarks="" schema="public" type="TABLE">
+      <table name="template_variable_domain" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="code" nullable="false" remarks="" size="2147483647" type="text" typeCode="12">
-            <child catalog="document" column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="document_template"/>
-            <child catalog="document" column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="document_template_audit"/>
-            <child catalog="document" column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="template_group"/>
-            <child catalog="document" column="domain" foreignKey="fk_template_variable_domain" implied="false" onDeleteCascade="false" schema="public" table="template_variable"/>
+            <child column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="document_template"/>
+            <child column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="document_template_audit"/>
+            <child column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="template_group"/>
+            <child column="domain" foreignKey="fk_template_variable_domain" implied="false" onDeleteCascade="false" schema="public" table="template_variable"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="description" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="sequence_number" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
